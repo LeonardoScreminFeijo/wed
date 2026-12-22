@@ -40,6 +40,10 @@ function criarModal() {
       <button class="login-modal-fechar" id="btn-fechar-modal-pagamento" aria-label="Fechar">✕</button>
       <div class="login-modal-header">
         <p class="login-modal-subtitulo" id="mp-item-titulo"></p>
+        <p class="mp-aviso-seguranca">
+          <span aria-hidden="true">🔒</span>
+          Toda a transação é realizada pelo Mercado Pago. Seus dados estarão seguros.
+        </p>
       </div>
       <div id="mp-resultado" class="mp-resultado" hidden></div>
       <div id="paymentBrick_container"></div>
