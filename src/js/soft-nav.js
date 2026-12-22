@@ -4,13 +4,15 @@
 //
 // Páginas com script próprio ou guarda no <head> (fotos, admin) ficam de
 // fora e usam navegação normal do navegador.
+//
+// /gifts também fica de fora: a CSP que libera o SDK do Mercado Pago só vale
+// para essa rota (vercel.json) e o navegador só a aplica em carga completa.
 
 const PAGINAS_SUAVES = new Set([
   "/",
   "/nossa-historia",
   "/dicas",
   "/rsvp",
-  "/gifts",
   "/mural",
 ]);
 
