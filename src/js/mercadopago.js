@@ -18,7 +18,12 @@ function carregarSdk() {
     const script = document.createElement("script");
     script.src = "https://sdk.mercadopago.com/js/v2";
     script.onload = () => resolve(window.MercadoPago);
-    script.onerror = () => reject(new Error("Falha ao carregar SDK do Mercado Pago"));
+    script.onerror = () => {
+      // Descarta a tentativa para o próximo clique poder tentar de novo
+      sdkPromise = null;
+      script.remove();
+      reject(new Error("Falha ao carregar SDK do Mercado Pago"));
+    };
     document.head.appendChild(script);
   });
   return sdkPromise;
