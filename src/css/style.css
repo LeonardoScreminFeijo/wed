@@ -1486,6 +1486,23 @@ body.dark-mode .input-valor-livre-wrapper {
 /* Modal de Pagamento (Mercado Pago Brick) — mais largo que o de login pro form de cartão */
 .mp-modal-card {
   max-width: 480px;
+  margin: auto; /* centraliza quando cabe na tela, sem cortar o topo quando não cabe */
+}
+
+/* O formulário do Brick pode ser mais alto que a tela: o overlay precisa rolar */
+#modal-pagamento {
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.mp-aviso-seguranca {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-yellow);
+  background: var(--gold-pale);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .mp-resultado {
