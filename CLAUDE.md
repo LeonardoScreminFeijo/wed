@@ -143,3 +143,9 @@ npm run preview  # preview do build
 - `api/admin-presentes.js`: POST de leitura, exige login ana/leo e senha revalidada no servidor pelo endpoint de login existente. Não confia em sessionStorage; não registra credenciais, não retorna dados dos pagadores e não permite cache. Apenas os domínios públicos do casamento podem originar a consulta.
 - `api/_lib/presentes.js`: consulta autenticada à API de busca de pagamentos nos últimos 364 dias, pagina até 2.000 registros e falha se incompleta. Novos pagamentos recebem referência externa `wed:presente:<item>`. Correspondências antigas por título e valor são sinalizadas como possíveis, fora dos totais confirmados.
 - A consulta usa a variável server-only `MP_ACCESS_TOKEN` já configurada na produção; não criar endpoint público, não colocar credenciais no frontend, não guardar senhas no navegador. Pagamentos feitos por fora da integração não são identificáveis com certeza.
+
+### Relatório diário de presentes
+- Cron de produção às 11 UTC (08h de Brasília), uma execução por dia. Usa o token existente exclusivamente no servidor e grava agregados assinados Ed25519 no log privado já usado pelo site, sem dados dos pagadores. A janela é o dia civil anterior em Brasília.
+- Variáveis sensíveis de produção: CRON_SECRET e PRESENTES_RELATORIO_SIGNING_KEY. Nunca expor no cliente, logs ou Git.
+- Chave pública SPKI/DER base64 para verificar a assinatura dos registros PRESENTES_RELATORIO_DIARIO: MCowBQYDK2VwAyEA6ppXIgx1iDAjCKjTtNHp4nvppQ8E4Tw75UXJcHEOHU0=.
+- Se o registro estiver ausente, inválido ou com dia divergente, informe indisponibilidade em vez de zero. Candidatos antigos não entram no total confirmado. Valores após estornos, antes das taxas.
