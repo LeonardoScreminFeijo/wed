@@ -151,3 +151,5 @@ npm run preview  # preview do build
 - Se o registro estiver ausente, inválido ou com dia divergente, informe indisponibilidade em vez de zero. Candidatos antigos não entram no total confirmado. Valores após estornos, antes das taxas.
 
 - Item `presente_teste` (R$ 1,00): card de diagnóstico visível na interface apenas aos noivos; usa o fluxo real de pagamentos e aparece com título próprio nos relatórios. Ao remover o card após o teste, manter o item na whitelist para o histórico.
+
+- `mp-status-pagamento.js`: consulta de status via POST com capacidade HMAC vinculada ao ID e expiração de 24h (domínio separado, usa CRON_SECRET server-only); retorna somente estado normalizado, sem dados de pagador. O modal Pix consulta a API a cada 5s por até 5 minutos enquanto visível, retoma ao retornar do banco e permite consultar manualmente. Somente `approved` da API mostra confirmação.
