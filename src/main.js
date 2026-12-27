@@ -11,12 +11,14 @@ import { iniciarMusica } from "./js/music.js";
 import { iniciarPagamentos } from "./js/mercadopago.js";
 import { iniciarGaleria } from "./js/gallery.js";
 import { iniciarNavegacaoSuave } from "./js/soft-nav.js";
+import { iniciarAnalytics, registrarVisualizacao } from "./js/analytics.js";
 
 const DATA_CASAMENTO = new Date(2027, 3, 24, 16, 0, 0);
 
 // ── Inits que rodam a CADA página (primeira carga + navegação suave) ──
 // Cada função só age se encontrar seus elementos dentro do #page-root novo.
 function iniciarPagina() {
+  registrarVisualizacao();
   iniciarContagem(DATA_CASAMENTO);
   configurarBotaoCalendario();
   iniciarTimeline();
@@ -30,6 +32,7 @@ function iniciarPagina() {
 
 // ── Inits do "shell" que persiste entre navegações (rodam UMA vez) ──
 function iniciarShell() {
+  iniciarAnalytics();
   configurarTema();
   configurarMenu();
   iniciarLogin();
