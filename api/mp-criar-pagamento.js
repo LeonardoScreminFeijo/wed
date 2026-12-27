@@ -2,6 +2,7 @@ import { MercadoPagoConfig, Payment } from "mercadopago";
 import { ITENS_PRESENTES } from "./_lib/itens-presentes.js";
 import { ServerLogger } from "./_lib/server-logger.js";
 import { REFERENCIA_PREFIXO } from "./_lib/presentes.js";
+import { emitirConsulta } from "./_lib/consulta-pagamento.js";
 
 const client = new MercadoPagoConfig({
   accessToken: process.env.MP_ACCESS_TOKEN,
@@ -75,6 +76,7 @@ export default async function handler(req, res) {
       status: resultado.status,
       status_detail: resultado.status_detail,
       payment_id: resultado.id,
+      consulta_token: emitirConsulta(resultado.id, process.env.CRON_SECRET),
       point_of_interaction: resultado.point_of_interaction,
     });
   } catch (erro) {
