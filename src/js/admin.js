@@ -1,4 +1,5 @@
 import { obterUsuario } from "./login.js";
+import { iniciarPresentes } from "./admin-presentes.js";
 import { mostrarErro, mostrarSucesso } from "./toast.js";
 
 const API_RSVP  = import.meta.env.VITE_API_URL_ADMIN_RSVP;
@@ -7,6 +8,7 @@ const API_MURAL = import.meta.env.VITE_API_URL_MURAL;
 export function iniciarAdmin() {
   carregarRsvps();
   carregarMural();
+  iniciarPresentes();
 }
 
 // ==========================================
