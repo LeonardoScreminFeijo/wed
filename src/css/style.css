@@ -2718,3 +2718,7 @@ body.dark-mode .v1-card::before {
 .admin-presentes-form .btn-exportar { flex: 0 0 auto; }
 .admin-presentes-form .btn-exportar:disabled { opacity: .6; cursor: wait; }
 #admin-presentes-resultado .stat-numero { overflow-wrap: anywhere; }
+
+/* Exibe o card de diagnóstico apenas na sessão visual dos noivos. */
+.presente-teste-noivos { display: none; }
+.user-is-admin .presente-teste-noivos { display: block; }
