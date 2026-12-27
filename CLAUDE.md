@@ -149,3 +149,5 @@ npm run preview  # preview do build
 - Variáveis sensíveis de produção: CRON_SECRET e PRESENTES_RELATORIO_SIGNING_KEY. Nunca expor no cliente, logs ou Git.
 - Chave pública SPKI/DER base64 para verificar a assinatura dos registros PRESENTES_RELATORIO_DIARIO: MCowBQYDK2VwAyEA6ppXIgx1iDAjCKjTtNHp4nvppQ8E4Tw75UXJcHEOHU0=.
 - Se o registro estiver ausente, inválido ou com dia divergente, informe indisponibilidade em vez de zero. Candidatos antigos não entram no total confirmado. Valores após estornos, antes das taxas.
+
+- Item `presente_teste` (R$ 1,00): card de diagnóstico visível na interface apenas aos noivos; usa o fluxo real de pagamentos e aparece com título próprio nos relatórios. Ao remover o card após o teste, manter o item na whitelist para o histórico.
