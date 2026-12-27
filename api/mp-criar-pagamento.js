@@ -1,6 +1,7 @@
 import { MercadoPagoConfig, Payment } from "mercadopago";
 import { ITENS_PRESENTES } from "./_lib/itens-presentes.js";
 import { ServerLogger } from "./_lib/server-logger.js";
+import { REFERENCIA_PREFIXO } from "./_lib/presentes.js";
 
 const client = new MercadoPagoConfig({
   accessToken: process.env.MP_ACCESS_TOKEN,
@@ -15,7 +16,7 @@ export default async function handler(req, res) {
 
   const { item, valor, selectedPaymentMethod, formData } = req.body || {};
 
-  const presente = ITENS_PRESENTES[item];
+  const presente = typeof item === "string" && Object.hasOwn(ITENS_PRESENTES, item) ? ITENS_PRESENTES[item] : null;
   if (!presente) {
     res.status(400).json({ sucesso: false, mensagem: "Item de presente inválido" });
     return;
@@ -44,6 +45,7 @@ export default async function handler(req, res) {
   const corpoPagamento = {
     transaction_amount: valorPagamento,
     description: presente.titulo,
+    external_reference: REFERENCIA_PREFIXO + item,
     payment_method_id: formData.payment_method_id,
     payer: formData.payer,
   };

@@ -79,6 +79,20 @@
             <div id="admin-rsvp-tabela"></div>
           </div>
 
+          <!-- PRESENTES: dados financeiros exigem autenticação no servidor. -->
+          <div class="admin-section">
+            <h2 class="admin-section-title">Presentes e pagamentos</h2>
+            <form id="admin-presentes-form" class="admin-presentes-form">
+              <div class="login-input-group">
+                <label for="admin-presentes-senha">Confirme sua senha para consultar os pagamentos</label>
+                <input id="admin-presentes-senha" type="password" autocomplete="current-password" required maxlength="256" />
+              </div>
+              <button type="submit" class="btn-exportar" id="admin-presentes-consultar">Consultar presentes</button>
+            </form>
+            <p id="admin-presentes-aviso" class="admin-aviso" role="status" aria-live="polite"></p>
+            <div id="admin-presentes-resultado"></div>
+          </div>
+
           <!-- MURAL -->
           <div class="admin-section">
             <h2 class="admin-section-title">Mural de Recados</h2>

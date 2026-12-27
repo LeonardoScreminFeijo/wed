@@ -136,3 +136,10 @@ npm run preview  # preview do build
 - Animações de entrada usam `data-aos` nos elementos HTML
 - CSS usa variáveis em `variables.css`; nunca hardcodar cores
 - Toda interação com API deve logar via `Logger.info/warn/error`
+
+
+## Consulta de presentes
+
+- `api/admin-presentes.js`: POST de leitura, exige login ana/leo e senha revalidada no servidor pelo endpoint de login existente. Não confia em sessionStorage; não registra credenciais, não retorna dados dos pagadores e não permite cache. Apenas os domínios públicos do casamento podem originar a consulta.
+- `api/_lib/presentes.js`: consulta autenticada à API de busca de pagamentos nos últimos 364 dias, pagina até 2.000 registros e falha se incompleta. Novos pagamentos recebem referência externa `wed:presente:<item>`. Correspondências antigas por título e valor são sinalizadas como possíveis, fora dos totais confirmados.
+- A consulta usa a variável server-only `MP_ACCESS_TOKEN` já configurada na produção; não criar endpoint público, não colocar credenciais no frontend, não guardar senhas no navegador. Pagamentos feitos por fora da integração não são identificáveis com certeza.

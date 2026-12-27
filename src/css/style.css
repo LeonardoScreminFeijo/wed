@@ -2711,3 +2711,10 @@ body.dark-mode .evento-card::before,
 body.dark-mode .v1-card::before {
   opacity: 0.7;
 }
+
+/* Consulta privada dos presentes */
+.admin-presentes-form { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.admin-presentes-form .login-input-group { flex: 1 1 16rem; margin: 0; }
+.admin-presentes-form .btn-exportar { flex: 0 0 auto; }
+.admin-presentes-form .btn-exportar:disabled { opacity: .6; cursor: wait; }
+#admin-presentes-resultado .stat-numero { overflow-wrap: anywhere; }
