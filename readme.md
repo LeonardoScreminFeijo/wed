@@ -39,6 +39,14 @@ A base do site (Front-end) já está construída utilizando uma arquitetura modu
 
 ---
 
+## 📊 Web Analytics
+
+O tráfego do domínio público é medido pelo Vercel Web Analytics (sem cookies de rastreamento, nomes ou dados do RSVP). As visualizações são registradas tanto em carregamentos completos quanto na navegação suave. Previews e o painel administrativo ficam de fora.
+
+Para ativar: no projeto `wed` da Vercel, abra **Analytics → Enable** e faça um novo deploy de produção. Verifique no navegador se o script `/_vercel/insights/script.js` carrega e se as requisições de visualização são enviadas ao navegar. O painel exibe os dados coletados a partir da ativação; a integração não recupera visitas antigas.
+
+---
+
 ## 🚧 Próximos Passos (O Que Falta Implementar)
 
 Como ainda temos tempo até 2027, o site continuará crescendo. Aqui está o nosso Roadmap de desenvolvimento:
