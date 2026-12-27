@@ -2722,3 +2722,10 @@ body.dark-mode .v1-card::before {
 /* Exibe o card de diagnóstico apenas na sessão visual dos noivos. */
 .presente-teste-noivos { display: none; }
 .user-is-admin .presente-teste-noivos { display: block; }
+
+/* Confirmação do pagamento em tela, mantendo o modal aberto. */
+.mp-status-aviso { margin: 1rem 0; line-height: 1.5; }
+.mp-confirmacao { padding: 1rem 0; text-align: center; }
+.mp-confirmacao-icone { display: grid; place-items: center; margin: 0 auto 1rem; width: 3.5rem; height: 3.5rem; border: 2px solid currentColor; border-radius: 50%; font-size: 2rem; color: var(--text-dark); }
+.mp-confirmacao h2 { margin-bottom: .75rem; }
+.mp-confirmacao p { margin-bottom: 1.25rem; }
