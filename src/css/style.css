@@ -2729,3 +2729,8 @@ body.dark-mode .v1-card::before {
 .mp-confirmacao-icone { display: grid; place-items: center; margin: 0 auto 1rem; width: 3.5rem; height: 3.5rem; border: 2px solid currentColor; border-radius: 50%; font-size: 2rem; color: var(--text-dark); }
 .mp-confirmacao h2 { margin-bottom: .75rem; }
 .mp-confirmacao p { margin-bottom: 1.25rem; }
+
+/* Aviso de privacidade da coleta geográfica opcional. */
+.footer-privacidade-geo { font-size: .78rem; line-height: 1.5; margin-top: .8rem; }
+.btn-privacidade-geo { border: 0; padding: .2rem; background: transparent; color: inherit; text-decoration: underline; font: inherit; cursor: pointer; }
+.btn-privacidade-geo:disabled { cursor: default; text-decoration: none; }

@@ -153,3 +153,7 @@ npm run preview  # preview do build
 - Item `presente_teste` (R$ 1,00): card de diagnóstico visível na interface apenas aos noivos; usa o fluxo real de pagamentos e aparece com título próprio nos relatórios. Ao remover o card após o teste, manter o item na whitelist para o histórico.
 
 - `mp-status-pagamento.js`: consulta de status via POST com capacidade HMAC vinculada ao ID e expiração de 24h (domínio separado, usa CRON_SECRET server-only); retorna somente estado normalizado, sem dados de pagador. O modal Pix consulta a API a cada 5s por até 5 minutos enquanto visível, retoma ao retornar do banco e permite consultar manualmente. Somente `approved` da API mostra confirmação.
+
+## Localização aproximada de acessos
+- `api/geo-acesso.js`: POST das páginas públicas, sem painel/preview; usa exclusivamente cabeçalhos geográficos da Vercel e IP público só em memória para HMAC diário (CRON_SECRET com domínio separado). Não guardar IP completo, GPS, endereço, query string, user-agent ou identificadores pessoais. Respeitar DNT/GPC e opção local do rodapé.
+- Grava somente evento geográfico assinado Ed25519 (ação ACESSO_GEO_V1, chave pública já documentada) no log privado. Campos pais/estado/cidade podem ser nulos. Hora UTC arredondada; dia de Brasília. Contar eventos distintos e redes pseudonimizadas distintas por dia, sem confundir redes com visitantes. Assinatura garante origem do registro, não que seja um convidado ou humano. Não expor pseudônimos no relatório. Não substituir o Web Analytics.
