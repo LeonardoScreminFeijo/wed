@@ -6,6 +6,7 @@ const PAGINAS_PUBLICAS = new Set([
   "/", "/nossa-historia", "/dicas", "/rsvp", "/gifts", "/mural", "/fotos",
 ]);
 
+const GEO_OPTOUT = "wed_geo_optout";
 let iniciado = false;
 let ultimaPagina = null;
 
@@ -15,9 +16,38 @@ function rotaPublica(pathname) {
   return PAGINAS_PUBLICAS.has(normalizada) ? normalizada : null;
 }
 
+function geoDesativado() {
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return true;
+  try { return localStorage.getItem(GEO_OPTOUT)==="1"; } catch { return true; }
+}
+
+function instalarAvisoGeo() {
+  const footer=document.querySelector(".site-footer");
+  if(!footer || footer.querySelector("[data-geo-aviso]")) return;
+  const aviso=document.createElement("p");
+  aviso.dataset.geoAviso="1";
+  aviso.className="footer-privacidade-geo";
+  const texto=document.createElement("span");
+  texto.textContent="Estatísticas de acesso: localização aproximada por IP, sem armazenar o IP completo. ";
+  const botao=document.createElement("button");
+  botao.type="button";
+  botao.className="btn-privacidade-geo";
+  const atualizar=()=>{botao.textContent=geoDesativado()?"Localização desativada":"Desativar coleta de localização";botao.disabled=geoDesativado();};
+  botao.addEventListener("click",()=>{try{localStorage.setItem(GEO_OPTOUT,"1");}catch{} atualizar();});
+  atualizar();
+  aviso.append(texto,botao);
+  footer.append(aviso);
+}
+
+function registrarGeo() {
+  if(geoDesativado()) return;
+  fetch("/api/geo-acesso",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",keepalive:true,cache:"no-store"}).catch(()=>{});
+}
+
 export function iniciarAnalytics() {
   if (iniciado || !DOMINIOS_PUBLICOS.has(window.location.hostname)) return;
   iniciado = true;
+  instalarAvisoGeo();
 
   inject({
     mode: "production",
@@ -43,4 +73,5 @@ export function registrarVisualizacao() {
   if (!rota || ultimaPagina === rota) return;
   ultimaPagina = rota;
   pageview({ route: rota, path: rota });
+  registrarGeo();
 }
