@@ -127,3 +127,8 @@ Crie códigos PIX no seu banco de preferência (via pagamento por QRCode) e colo
 6. Abra o link gerado no seu terminal (geralmente http://localhost:5173).
 
 Desenvolvido por Leonardo Feijó.
+
+## Engajamento complementar
+- `api/engajamento.js` recebe snapshots cumulativos de cada visita a uma rota pública, com ID aleatório e renovado a cada página/dia, seções visíveis, contagem de cliques em presentes do catálogo e duração aproximada com a aba visível (limite de 30 minutos por rota/dia). Não coleta IP, formulário, dados de pagamentos ou identificação do visitante nesta integração. Respeita a opção de coleta complementar, DNT e GPC. Exclui o card de teste dos cliques.
+- Ação `ENGAJAMENTO_V1` na planilha privada de logs, assinada com a mesma chave Ed25519. Validar a assinatura antes de interpretar. Usar apenas snapshots válidos do dia solicitado e, por ID de visita e rota, o snapshot de maior sequência; não somar snapshots cumulativos. Exibir médias por visita de página medida, não por pessoa; cliques indicam interesse, jamais pagamento. Não publicar IDs. Ausência de eventos não prova ausência de tráfego.
+- Atualizações a cada minuto, ao clicar em presente, ocultar/fechar a aba ou navegar; o envio pode falhar ou ser bloqueado e o tempo é estimado, não confirma leitura.
