@@ -1,4 +1,5 @@
 import { inject, pageview } from "@vercel/analytics";
+import { criarMedidor } from "./engajamento.js";
 
 // Somente tráfego do domínio público, sem localhost, previews ou painel privado.
 const DOMINIOS_PUBLICOS = new Set(["caroleleo.com.br", "www.caroleleo.com.br"]);
@@ -9,6 +10,7 @@ const PAGINAS_PUBLICAS = new Set([
 const GEO_OPTOUT = "wed_geo_optout";
 let iniciado = false;
 let ultimaPagina = null;
+let medidor = null;
 
 function rotaPublica(pathname) {
   const rota = pathname.replace(/\/+$/, "").replace(/\.html$/, "");
@@ -28,12 +30,12 @@ function instalarAvisoGeo() {
   aviso.dataset.geoAviso="1";
   aviso.className="footer-privacidade-geo";
   const texto=document.createElement("span");
-  texto.textContent="Estatísticas de acesso: localização aproximada por IP, sem armazenar o IP completo. ";
+  texto.textContent="Estatísticas de acesso: localização aproximada por IP (sem IP completo), seções vistas, cliques nos presentes e tempo de página visível. ";
   const botao=document.createElement("button");
   botao.type="button";
   botao.className="btn-privacidade-geo";
-  const atualizar=()=>{botao.textContent=geoDesativado()?"Localização desativada":"Desativar coleta de localização";botao.disabled=geoDesativado();};
-  botao.addEventListener("click",()=>{try{localStorage.setItem(GEO_OPTOUT,"1");}catch{} atualizar();});
+  const atualizar=()=>{botao.textContent=geoDesativado()?"Coleta complementar desativada":"Desativar coleta complementar";botao.disabled=geoDesativado();};
+  botao.addEventListener("click",()=>{try{localStorage.setItem(GEO_OPTOUT,"1");}catch{} medidor?.limpar(); atualizar();});
   atualizar();
   aviso.append(texto,botao);
   footer.append(aviso);
@@ -48,6 +50,9 @@ export function iniciarAnalytics() {
   if (iniciado || !DOMINIOS_PUBLICOS.has(window.location.hostname)) return;
   iniciado = true;
   instalarAvisoGeo();
+  if (typeof globalThis.crypto?.randomUUID === "function" && typeof document.addEventListener === "function") {
+    medidor = criarMedidor({ optout: geoDesativado });
+  }
 
   inject({
     mode: "production",
@@ -70,8 +75,10 @@ export function iniciarAnalytics() {
 export function registrarVisualizacao() {
   if (!iniciado) return;
   const rota = rotaPublica(window.location.pathname);
-  if (!rota || ultimaPagina === rota) return;
+  if (!rota) { medidor?.limpar(); ultimaPagina = null; return; }
+  if (ultimaPagina === rota) return;
   ultimaPagina = rota;
   pageview({ route: rota, path: rota });
   registrarGeo();
+  medidor?.pagina(rota);
 }
