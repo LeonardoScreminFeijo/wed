@@ -4,8 +4,10 @@ import assert from "node:assert/strict";
 function navegador(hostname, pathname = "/") {
   const origem = "https://" + hostname;
   globalThis.window = { location: { hostname, pathname, origin: origem } };
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { doNotTrack: "1" } });
   const scripts = [];
   globalThis.document = {
+    querySelector: () => null,
     head: { querySelector: () => scripts[0], appendChild: (script) => scripts.push(script) },
     createElement: () => ({ dataset: {} }),
   };
